@@ -1,0 +1,195 @@
+{
+  "name": "Alaa Eldeen Ahmed Taha",
+  "shortName": "Alaa Eldeen Taha",
+  "title": "AI Automation Engineer",
+  "eyebrow": "CAIRO, EGYPT · WORKING GLOBALLY",
+  "positioningStatement": "Building intelligent systems that solve real business problems.",
+  "heroSummary": "Applied AI, software engineering, and end-to-end automation — from business requirements to production.",
+  "aboutParagraph": "I am an AI Automation Engineer with a background spanning applied AI, software development, technical consulting, and engineering leadership. I translate business requirements into technically feasible solutions, taking ownership from initial assessment through implementation, testing, deployment, and production support. My experience in B2B operations and technical education helps me connect engineering decisions with real business needs.",
+  "location": "Cairo, Egypt",
+  "email": "alaataha275@gmail.com",
+  "phone": "+20 109 619 3388",
+  "linkedinUrl": "https://www.linkedin.com/in/alaa-eldeen-ahmed-taha-b88b31264/",
+  "githubUrl": "https://github.com/Aladdin122",
+  "cvPath": null,
+  "portraitPath": "/images/alaa-portrait.jpg",
+  "capabilities": [
+    {
+      "id": "applied-ai",
+      "title": "Applied AI Engineering",
+      "description": "Computer vision pipelines, multimodal generation workflows, voice AI systems, and structured LLM outputs scoped to measurable operational requirements.",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "intelligent-automation",
+      "title": "Intelligent Automation",
+      "description": "End-to-end operational workflows combining n8n, Make, webhooks, CRM integrations, and scheduled monitoring to eliminate manual bottlenecks.",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "id": "software-engineering",
+      "title": "Software & System Engineering",
+      "description": "Full-stack TypeScript and Python applications with authenticated BFF APIs, relational data models, Docker packaging, and cloud deployment.",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S03",
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "id": "technical-consulting",
+      "title": "Technical Consulting & Leadership",
+      "description": "Translating client and management goals into feasible architecture, documenting systems, training sales teams, and coordinating engineering contributors.",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ]
+    }
+  ],
+  "evidenceStrip": [
+    {
+      "id": "evidence-parkexchange-accuracy",
+      "display": "93%+",
+      "label": "Parking clearance measurement accuracy on validated images",
+      "qualification": "Linear gap accuracy on validated images compared with manual measurements; excludes parking area in m² or arbitrary image guarantees.",
+      "evidenceType": "owner-reported",
+      "linkedProjectSlug": "parkexchange",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "evidence-opsflow-savings",
+      "display": "$3K+",
+      "label": "Client-reported monthly cost savings",
+      "qualification": "Client-reported monthly savings from reduced manual overnight call handling at one branch (OpsFlow); not audited across all branches.",
+      "evidenceType": "client-reported",
+      "linkedProjectSlug": "opsflow",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "id": "evidence-adflow-assets",
+      "display": "250+",
+      "label": "AI-generated visual assets",
+      "qualification": "Reported snapshot count across approximately 42 users on AdFlow; not a live counter or proven conversion lift.",
+      "evidenceType": "owner-reported",
+      "linkedProjectSlug": "adflow",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02",
+        "S05"
+      ]
+    },
+    {
+      "id": "evidence-genscout-retention",
+      "display": "4/4",
+      "label": "Repeated businesses in my first client facing tech role",
+      "qualification": "Repeat business from 4 out of 4 assigned international clients during GenScout tenure.",
+      "evidenceType": "owner-reported",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "id": "ind-nutrition",
+      "name": "Nutrition & Health Supplements",
+      "icon": "nutrition",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ind-utilities",
+      "name": "Utilities",
+      "icon": "utilities",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ind-automotive",
+      "name": "Automotive & Car Sales",
+      "icon": "automotive",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "ind-insulation",
+      "name": "Home Insulation & Energy Efficiency — Canadian Market",
+      "icon": "insulation",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ind-real-estate",
+      "name": "Real Estate",
+      "icon": "real-estate",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ind-healthcare",
+      "name": "Healthcare — Dental Clinics",
+      "icon": "healthcare",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S02"
+      ]
+    }
+  ],
+  "visibility": "public",
+  "reviewedAt": "2026-12-16T06:33:00.000Z",
+  "sourceIds": [
+    "S01",
+    "S02"
+  ]
+}

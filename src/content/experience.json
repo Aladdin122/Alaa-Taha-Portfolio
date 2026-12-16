@@ -1,0 +1,135 @@
+[
+  {
+    "id": "webgen-studio",
+    "company": "WebGen Studio",
+    "role": "AI Automation Engineer",
+    "location": "Sydney, Australia",
+    "workType": "Remote contractor",
+    "period": "Nov 2025–Present",
+    "featuredOnHome": true,
+    "bullets": [
+      "Collaborate with management to translate business requirements into technically feasible AI solutions, from initial assessment to implementation.",
+      "Engineer and maintain AI-powered applications, automation workflows, and system integrations while resolving complex technical challenges across the company's product ecosystem.",
+      "Oversee software testing, release management, and cloud deployments while ensuring application reliability, security, and operational stability.",
+      "Prepare technical documentation and train Australian sales teams to operate AI-powered products."
+    ],
+    "associatedProjects": [
+      "ParkExchange (AI component)",
+      "AdFlow",
+      "CallFlow"
+    ],
+    "note": "Role covers specific AI systems and product integrations within WebGen Studio, not sole ownership of the entire company's product suite.",
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": "genscout",
+    "company": "GenScout",
+    "role": "Automation & System Specialist",
+    "location": "London, United Kingdom",
+    "workType": "Remote, full-time",
+    "period": "Jun–Nov 2025",
+    "featuredOnHome": true,
+    "bullets": [
+      "Worked directly with international clients to define requirements, design reliable workflows, implement and test solutions, and deliver technical walkthroughs.",
+      "Built internal and client-facing marketing, lead capture and follow-up automations, voice agents, landing pages, and web scraping solutions.",
+      "Optimized operational costs through workflow refactoring and API dependency optimization while maintaining system reliability and functionality.",
+      "Managed end-to-end technical delivery for 4 assigned clients, resulting in repeat business from 4 out of 4 clients."
+    ],
+    "associatedProjects": [
+      "OpsFlow",
+      "Trackify"
+    ],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": "gowithfund",
+    "company": "GoWithFund",
+    "role": "Head of Engineering | Founding Contributor",
+    "location": "United States",
+    "workType": "Remote, volunteer leadership",
+    "period": "Sep 2025–Feb 2026 (approx.)",
+    "featuredOnHome": true,
+    "bullets": [
+      "Advanced from AI Automation Engineer to Team Lead and Head of Engineering; developed internal automation systems and established self-hosted infrastructure, contributing to $25K+ in projected annual savings.",
+      "Led a 10-member automation team and coordinated engineering teams totaling 50+ contributors; assigned work, set deadlines, reviewed deliverables, and reported to the CEO."
+    ],
+    "associatedProjects": [],
+    "note": "Volunteer leadership role separate from primary employment; savings figure represents projected annual infrastructure/automation savings rather than independently audited cash savings.",
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": "studio-365",
+    "company": "The Studio 365",
+    "role": "AI Automation Consultant | Technical Partner",
+    "location": "Illinois, United States",
+    "workType": "Remote, project-based",
+    "period": "Sep 2025–Present",
+    "featuredOnHome": true,
+    "bullets": [
+      "Sole technical contributor for voice AI development, testing, optimization, and website integration.",
+      "Delivered a plumbing voice assistant sold to multiple clients and created technical sales presentations."
+    ],
+    "associatedProjects": [],
+    "note": "Technical delivery partner; sales strategy and pricing remained outside engineering scope.",
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": "technology-trade",
+    "company": "Technology Trade",
+    "role": "Sales Manager",
+    "location": "Cairo, Egypt",
+    "workType": "Part-time, family business",
+    "period": "2022–2025",
+    "featuredOnHome": false,
+    "bullets": [
+      "Managed procurement, invoicing, tenders, and operational staff; coordinated precise spare-part delivery for institutional clients."
+    ],
+    "associatedProjects": [],
+    "note": "Commercial and B2B operational background prior to full-time AI automation roles.",
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": "edu-zone",
+    "company": "Edu-Zone STEAM Center",
+    "role": "Programming Instructor",
+    "location": "New Cairo, Egypt",
+    "workType": "On-site instruction",
+    "period": "Dec 2023–Apr 2024",
+    "featuredOnHome": false,
+    "bullets": [
+      "Taught Python and Arduino through practical projects; developed debugging techniques and maintained robots and electronic components."
+    ],
+    "associatedProjects": [],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02"
+    ]
+  }
+]

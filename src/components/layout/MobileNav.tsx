@@ -67,7 +67,6 @@ export function MobileNav({ items }: MobileNavProps) {
                   <Link
                     ref={index === 0 ? firstLinkRef : undefined}
                     href={item.href}
-                    prefetch={false}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium text-text transition-colors hover:bg-bg hover:text-accent"
                   >

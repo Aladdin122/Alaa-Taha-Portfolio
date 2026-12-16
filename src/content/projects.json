@@ -1,0 +1,792 @@
+[
+  {
+    "slug": "parkexchange",
+    "title": "ParkExchange",
+    "publicTitle": "ParkExchange — GPU Parking Clearance Computer Vision System",
+    "summary": "A GPU-accelerated computer vision system that estimates real-world parking clearance from vehicle photographs.",
+    "problemHighlight": "Manual parking gap measurement does not scale when workflows need centimeter estimates directly from photos.",
+    "contributionSummary": "Designed and implemented the two-stage Python/SAM 3 measurement component and RunPod serverless GPU handler (AI component only, not the full product).",
+    "categories": [
+      "ai",
+      "software"
+    ],
+    "featured": true,
+    "order": 1,
+    "status": "Production AI Component",
+    "role": "Designed and implemented the AI measurement component (not the entire commercial application)",
+    "context": "WebGen Studio",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "SAM 3",
+      "OpenCV",
+      "Hugging Face",
+      "Docker",
+      "RunPod",
+      "GitHub Actions",
+      "GHCR"
+    ],
+    "diagramId": "parkexchange",
+    "diagramSteps": [
+      "Reference vehicle photo and known vehicle length enter Stage 1 (SAM 3 calibration).",
+      "Stage 1 outputs clean/annotated reference imagery and calibrated overhang in cm.",
+      "Parking-scene photo and front/rear side indicator combine with calibration output in Stage 2.",
+      "Stage 2 segments vehicles, matches the target car, detects wheel references, and scales pixel gaps into cm."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "ParkExchange is a two-stage GPU computer vision component built within WebGen Studio to estimate front and rear parking clearance distances in centimeters from vehicle photographs.",
+          "Alaa designed and implemented the Python measurement pipeline, container build, and serverless GPU worker handler rather than the surrounding commercial mobile/web application."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "Parking workflows required estimating front and rear vehicle clearance in centimeters directly from photographs instead of relying on manual field measurement.",
+          "Reliable geometric scaling from photos requires suitable input angles, clear vehicle visibility, and a known physical reference length."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Stage 1 accepts a reference vehicle photograph and its known length in centimeters. Using SAM 3 segmentation, orientation estimation, and wheel-center detection, it computes vehicle overhang and generates calibrated reference imagery.",
+          "Stage 2 accepts the reference imagery, known overhang, a parking-scene photograph, and a front/back indicator. It segments vehicles in the scene, identifies the target vehicle using SIFT, HSV histogram, contour, and aspect-ratio similarity, detects the relevant wheel center, and converts pixel distances into centimeters."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "A unified RunPod serverless handler routes incoming requests by stage field while sharing a single SAM 3 model instance initialized once per worker process.",
+          "Container builds package model weights at Docker build time via GitHub Actions and publish images to GitHub Container Registry (GHCR) for RunPod serverless deployment with FlashBoot configuration."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Modular Python stages separate Stage 1 calibration from Stage 2 parking-scene measurement while sharing PyTorch, Transformers, and OpenCV utilities.",
+          "Wheel-center detection combines segmentation-based ellipse fitting with a Hough circle fallback to handle varied lighting and wheel angles. Packaging weights into the container image increases image size in exchange for faster worker startup compared with downloading weights at runtime."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Reported Results",
+        "paragraphs": [
+          "Testing recorded over 93% linear parking clearance accuracy compared with real-world manual measurements on validated images.",
+          "Development testing recorded 2–8 seconds of model execution time per stage once loaded on GPU workers, with FlashBoot and build-time model packaging reducing earlier cold-start delays reported around two minutes."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "The reported 93%+ figure applies strictly to linear parking clearance distance in centimeters on validated images—not parking area in square meters, classification accuracy, IoU, or an independently published benchmark. Dataset size, error formula, and raw measurement logs are not attached.",
+          "The 2–8 second timing measures model execution only and excludes queue wait time, cold starts, and network latency. Upstream vehicle dimension lookup (such as external vehicle identification services) is outside the inspected measurement repository, which expects supplied vehicle length."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Repository",
+        "paragraphs": [
+          "Public source repository covers the two-stage Python measurement pipeline, OpenCV matching/geometry utilities, RunPod handler, Dockerfile, and GitHub Actions workflow."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "parkexchange-accuracy",
+        "display": "93%+",
+        "label": "Clearance measurement accuracy",
+        "qualification": "Linear gap accuracy on validated images compared with manual measurements; not area in m² or a general image guarantee.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S02",
+          "S03",
+          "S04"
+        ]
+      },
+      {
+        "id": "parkexchange-execution",
+        "display": "2–8s",
+        "label": "GPU stage execution time",
+        "qualification": "Development-report execution duration on warm GPU worker; excludes queue, cold-start, and network latency.",
+        "evidenceType": "development-report",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S04"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "View Measure-Park Repository",
+        "url": "https://github.com/Aladdin122/Measure-Park",
+        "type": "repository"
+      }
+    ],
+    "videos": [],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ]
+  },
+  {
+    "slug": "adflow",
+    "title": "AdFlow",
+    "publicTitle": "AdFlow — Multi-Client Generative AI Advertising Platform",
+    "summary": "A multi-client generative AI advertising platform with image and video generation, content review, and credit-based billing.",
+    "problemHighlight": "Agencies and client workspaces needed centralized creative generation, approval gating, and usage credit controls.",
+    "contributionSummary": "Technical owner and lead for the Next.js/Firebase workspace app, n8n multimodal generation workflows, and Stripe credit integration.",
+    "categories": [
+      "ai",
+      "software",
+      "automation"
+    ],
+    "featured": true,
+    "order": 2,
+    "status": "Production",
+    "role": "Technical owner and lead for AI advertising implementation and maintenance",
+    "context": "WebGen Studio",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Firebase Auth",
+      "Firestore",
+      "n8n",
+      "Stripe",
+      "Cloudflare Workers"
+    ],
+    "diagramId": "adflow",
+    "diagramSteps": [
+      "Authorized client workspace submits creative request to the application API.",
+      "Application coordinates credit billing checks and workspace data persistence.",
+      "Generation workflow orchestrates multimodal image and video creation.",
+      "Generated assets enter human review and approval before creative delivery."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "AdFlow is a multi-client generative advertising platform built within WebGen Studio to centralize image and video ad generation, human approval, and credit-based billing.",
+          "Alaa led technical implementation of the AI advertising workflows, application integrations, and ongoing maintenance."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "Teams managing advertising creatives across multiple client workspaces needed a structured system to generate visual assets, enforce workspace separation, manage usage credits, and review outputs before delivery."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Built a Next.js and TypeScript web application backed by Firebase Auth and Firestore for authenticated, role-based client workspaces.",
+          "Multimodal asset classification and image/video generation are orchestrated through n8n workflows, paired with a human review and approval flow and Stripe credit-based billing deployed on Cloudflare Workers."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "Client workspaces interact with authenticated application routes that separate workspace data management, credit ledger accounting via Stripe, and asynchronous generation orchestration via n8n.",
+          "Generated media passes through an explicit review state prior to final creative delivery."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Decoupling multimodal media generation into n8n workflows kept long-running model orchestration separate from interactive Next.js request handling.",
+          "Internal database schemas, token flows, and billing internals remain private to protect client and operational security."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Reported Results",
+        "paragraphs": [
+          "Delivered in approximately three months and maintained continuously, reaching a documented snapshot of roughly 42 users and 250+ generated visual assets."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "User and asset figures are point-in-time snapshots rather than real-time counters. They do not imply all 42 users are paying customers, nor do they establish advertising conversion lift or downstream revenue impact."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Access",
+        "paragraphs": [
+          "Source repository and live workspace URLs are private and not publicly exposed."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "adflow-assets",
+        "display": "250+",
+        "label": "Generated visual assets",
+        "qualification": "Point-in-time usage snapshot; not a live counter or campaign performance metric.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S02",
+          "S05"
+        ]
+      },
+      {
+        "id": "adflow-users",
+        "display": "~42",
+        "label": "Reported platform users",
+        "qualification": "Point-in-time user snapshot (~3 months build); does not imply all users are paying customers.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S02",
+          "S05"
+        ]
+      }
+    ],
+    "links": [],
+    "videos": [],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02",
+      "S05"
+    ]
+  },
+  {
+    "slug": "callflow",
+    "title": "CallFlow",
+    "publicTitle": "CallFlow — AI Outbound Voice Operations Console",
+    "summary": "An AI outbound voice operations console with call scheduling, real-time operator intervention, and post-call evaluation.",
+    "problemHighlight": "Outbound voice operations lacked a unified console for timezone scheduling, live human intervention, and post-call QA.",
+    "contributionSummary": "Principal technical owner building the Next.js BFF console, Vapi/n8n call orchestration, live control hooks, and post-call evaluation.",
+    "categories": [
+      "ai",
+      "software",
+      "automation"
+    ],
+    "featured": true,
+    "order": 3,
+    "status": "In Development",
+    "role": "Principal technical owner",
+    "context": "WebGen Studio",
+    "stack": [
+      "Next.js 15",
+      "TypeScript",
+      "React",
+      "Vapi",
+      "n8n",
+      "OpenAI",
+      "Airtable",
+      "NextAuth"
+    ],
+    "diagramId": "callflow",
+    "diagramSteps": [
+      "Operator console authenticates through a server-side Backend-for-Frontend (BFF).",
+      "BFF manages lead queue data and triggers timezone-aware n8n call workflows.",
+      "Voice agent conducts outbound calls with live operator speech/instruction/transfer intervention.",
+      "Completed calls run through post-call AI evaluation and write transcripts and outcomes back to the data store."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "CallFlow is an authenticated outbound voice operations console built at WebGen Studio to coordinate AI-assisted outbound calls, live human intervention, and post-call review.",
+          "As recorded in the project documentation, CallFlow is in active development rather than a completed production launch."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "Outbound voice teams needed a single operational interface to schedule timezone-aware calls, monitor active conversations, intervene in real time when needed, and review call transcripts and evaluations."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Implemented an authenticated Next.js 15 console with a server-side Backend-for-Frontend (BFF) layer integrating lead queues, n8n call orchestration, Vapi voice agents, Airtable storage, and OpenAI post-call evaluation.",
+          "Live operator controls support speaking custom messages into an active call, updating agent instructions mid-call, and transferring or ending calls."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "Browser operators communicate exclusively with the NextAuth-protected BFF, keeping voice provider credentials and orchestration webhook endpoints on the server.",
+          "n8n handles scheduled call launches while post-call evaluation summarizes outcomes, transcripts, and recordings back into Airtable."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Using Airtable as the initial data store accelerated development of operator queues and review views, with a PostgreSQL migration planned for later scaling.",
+          "Internal console endpoints, call recordings, and customer lead data are strictly excluded from public portfolio exposure."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Reported Results",
+        "paragraphs": [
+          "44 calls were tested during the first month of development to validate scheduling, live intervention, and post-call evaluation workflows."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "CallFlow is documented as in development; the 44 tested calls represent early development validation rather than paying customers or live production outcomes.",
+          "PostgreSQL migration remains planned rather than shipped, no regulatory compliance certification is claimed, and the portfolio AI assistant has zero access to CallFlow systems or call data."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Access",
+        "paragraphs": [
+          "Internal console URLs, repositories, and test transcripts are private and intentionally omitted."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "callflow-tests",
+        "display": "44",
+        "label": "Calls tested in month 1",
+        "qualification": "Early development test volume only; system is in development and figure does not represent paying customers or production outcomes.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S01",
+          "S02",
+          "S06"
+        ]
+      }
+    ],
+    "links": [],
+    "videos": [],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02",
+      "S06"
+    ]
+  },
+  {
+    "slug": "wheelmate",
+    "title": "Wheelmate",
+    "publicTitle": "Wheelmate — Automotive Sales Opportunity Recovery System",
+    "summary": "A mobile-first CRM that reconnects prospective buyers with newly available vehicles through a bidirectional rule-based matching engine.",
+    "problemHighlight": "Dealership salespeople lose track of buyers whose preferred vehicle was out of stock when matching cars later arrive.",
+    "contributionSummary": "Full-stack Next.js 16 and Supabase PostgreSQL implementation of the bidirectional rule-based matching engine, APIs, and mobile PWA interface.",
+    "categories": [
+      "software",
+      "automation"
+    ],
+    "featured": false,
+    "order": 4,
+    "status": "Built Application (Public Source)",
+    "role": "Full-stack system designer and developer",
+    "context": "Independent / Built Application",
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "PWA"
+    ],
+    "diagramId": "wheelmate",
+    "diagramSteps": [
+      "Salespeople record customer vehicle wishlists (preferences, year range, budget).",
+      "New or updated dealership inventory triggers the bidirectional rule-based matching engine.",
+      "Matched vehicle/customer pairs raise a salesperson alert with one-tap calling.",
+      "Follow-up status progresses through Pending → Called → Done."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "Wheelmate is a mobile-first automotive CRM designed to recover missed showroom sales opportunities when a buyer's requested vehicle is not immediately in stock.",
+          "The full-stack Next.js 16 and Supabase application is publicly inspectable on GitHub; commercial production adoption has not been established."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "When a prospective car buyer visits a showroom and the desired vehicle is unavailable, salespeople often lose track of the request before matching inventory arrives later."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Salespeople log customer vehicle preferences, acceptable model years, budget limits, and interest levels. Adding or updating inventory automatically matches relevant waiting buyers, surfaces a match alert, and provides one-tap calling.",
+          "Matching is bidirectional: new customer wishlists are also checked immediately against current stock, and matches progress through Pending, Called, and Done states."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "Built with Next.js 16, React 19, and TypeScript backed by Supabase PostgreSQL and server-side cookie-based authentication.",
+          "RESTful car, client, and match API routes enforce unique client/car pairs with upserts, duplicate suppression, foreign-key cascade rules, and PWA metadata for mobile showroom use."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Matching uses deterministic rule-based evaluation (case-insensitive token, substring, and wildcard matching combined with numeric year and price criteria) rather than opaque scoring, making match behavior predictable and debuggable.",
+          "On preference or vehicle edits, the engine recalculates matches by deleting and recreating affected match rows and warning users about lost matches—trading preservation of all prior call statuses for simpler state consistency."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Expected Outcome",
+        "paragraphs": [
+          "Delivers an operational bidirectional matching workflow, mobile-first UI, and deduplicated follow-up queue designed to help salespeople reconnect with waiting buyers when matching stock arrives."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "Wheelmate uses deterministic rule-based matching, not machine learning recommendations. No measured sales conversion lift, revenue impact, or active dealership customer count is claimed.",
+          "Documented Row-Level Security covers authenticated access rather than multi-dealership tenant isolation, and PWA metadata does not provide full offline database synchronization."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Repository",
+        "paragraphs": [
+          "Complete application code, database schema, matching logic, and PWA manifest are available in the public Wheelmate repository."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "wheelmate-workflow",
+        "display": "2-Way",
+        "label": "Deterministic rule-based matching",
+        "qualification": "Evaluates inventory-to-wishlist and wishlist-to-inventory on create/edit; no measured commercial conversion lift claimed.",
+        "evidenceType": "repository",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S02",
+          "S07"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "View Wheelmate Repository",
+        "url": "https://github.com/Aladdin122/Wheelmate",
+        "type": "repository"
+      }
+    ],
+    "videos": [],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S02",
+      "S07"
+    ]
+  },
+  {
+    "slug": "opsflow",
+    "title": "OpsFlow",
+    "publicTitle": "OpsFlow — AI Complaint Intake & Technician Routing",
+    "summary": "An AI complaint intake and routing system that reduces manual overnight call-handling costs.",
+    "problemHighlight": "Recurring overnight maintenance complaints required manual staffing for only ~10 calls per night at a branch.",
+    "contributionSummary": "Built the voice/email intake, LLM issue classification, GoHighLevel routing, and webhook automation end-to-end in two weeks.",
+    "categories": [
+      "ai",
+      "automation"
+    ],
+    "featured": false,
+    "order": 5,
+    "status": "Client Delivery",
+    "role": "Automation and AI workflow engineer",
+    "context": "GenScout Client Engagement",
+    "stack": [
+      "Vapi",
+      "LLMs",
+      "Make",
+      "GoHighLevel",
+      "Webhooks"
+    ],
+    "diagramId": "opsflow",
+    "diagramSteps": [
+      "Overnight voice or email complaints enter the automated intake channel.",
+      "LLM classification extracts issue category and urgency.",
+      "Workflow routes the ticket to the appropriate technician via GoHighLevel and webhooks.",
+      "Resolution status is tracked without dedicated overnight call-handling staff."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "OpsFlow is an automated voice and email complaint intake and routing workflow delivered during Alaa's tenure at GenScout to replace manual overnight call handling at a client branch."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "One operational branch faced recurring overnight maintenance complaints while bearing full overnight staffing costs for a relatively low volume of around 10 nightly calls."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Combined Vapi voice intake, email ingestion, LLM-based issue classification, Make orchestration, webhooks, and GoHighLevel CRM routing to capture complaints, notify assigned technicians, and track resolution."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "Incoming overnight voice calls and emails pass through structured LLM classification before triggering webhook-driven technician dispatch and CRM status logging."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Delivered in two weeks using managed voice and integration platforms (Vapi, Make, GoHighLevel) rather than building custom telephony infrastructure from scratch."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Reported Results",
+        "paragraphs": [
+          "Handled approximately 10 nightly calls at the deployed branch with client-reported operational savings exceeding $3,000 per month from reduced manual overnight call handling."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "The $3,000+ monthly savings figure is client-reported for one branch only—it is not independently audited, not realized across all branches, and not extrapolated as verified annual cash savings.",
+          "Client complaint transcripts, technician details, and internal workflow endpoints are confidential."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Access",
+        "paragraphs": [
+          "Client workflow source and operational logs are private; an owner-supplied Loom walkthrough is staged for pre-publication confidentiality review."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "opsflow-savings",
+        "display": "$3K+",
+        "label": "Client-reported monthly savings",
+        "qualification": "Client-reported for one branch (~10 nightly calls, 2-week delivery); not across all branches and not independently audited.",
+        "evidenceType": "client-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S01",
+          "S02",
+          "S08"
+        ]
+      },
+      {
+        "id": "opsflow-delivery",
+        "display": "2 wks",
+        "label": "Implementation timeline",
+        "qualification": "Documented delivery timeframe for the single-branch deployment.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S01",
+          "S02"
+        ]
+      }
+    ],
+    "links": [],
+    "videos": [
+      {
+        "id": "opsflow-walkthrough",
+        "title": "OpsFlow System Walkthrough",
+        "url": "https://www.loom.com/share/1e7ceb40204b40b6b2086c95da203930",
+        "provider": "loom",
+        "note": "Owner-provided Loom link. Inspect video for any confidential client data before public release."
+      }
+    ],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02",
+      "S08"
+    ]
+  },
+  {
+    "slug": "trackify",
+    "title": "Trackify",
+    "publicTitle": "Trackify — Multi-Location Appointment Monitoring & Sync",
+    "summary": "Scheduled appointment monitoring and change detection after direct booking API access expired.",
+    "problemHighlight": "Expired booking-platform API access broke CRM appointment synchronization across three US locations.",
+    "contributionSummary": "Built the scheduled Node.js/Puppeteer extraction worker, snapshot diff detector, and GoHighLevel webhook integration.",
+    "categories": [
+      "software",
+      "automation"
+    ],
+    "featured": false,
+    "order": 6,
+    "status": "Client Delivery",
+    "role": "Automation and backend developer",
+    "context": "GenScout Client Engagement",
+    "stack": [
+      "Node.js",
+      "Puppeteer",
+      "Axios",
+      "node-cron",
+      "GoHighLevel",
+      "Webhooks"
+    ],
+    "diagramId": "trackify",
+    "diagramSteps": [
+      "Scheduled node-cron job triggers authorized browser extraction via Puppeteer.",
+      "Extracted booking state across three locations is compared against the prior snapshot.",
+      "Diff logic detects new, modified, and cancelled appointments.",
+      "Change events dispatch Axios webhook notifications to GoHighLevel CRM."
+    ],
+    "screenshotPath": null,
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "paragraphs": [
+          "Trackify is a scheduled Node.js appointment monitoring and change-detection service built during Alaa's work at GenScout to maintain CRM booking visibility across three US client locations."
+        ]
+      },
+      {
+        "id": "problem",
+        "title": "Problem",
+        "paragraphs": [
+          "When direct booking-platform API access expired, a multi-location client still required reliable updates in GoHighLevel whenever appointments were created, modified, or cancelled."
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "Solution",
+        "paragraphs": [
+          "Implemented a scheduled Node.js worker using node-cron and Puppeteer to capture authorized booking views, diff current records against stored snapshots, and emit webhook updates via Axios to GoHighLevel."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "paragraphs": [
+          "Periodic job execution feeds an isolated snapshot-comparison step so downstream CRM webhooks fire only on detected state changes (new, modified, or cancelled bookings) rather than flooding the CRM with duplicate records."
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation & Trade-offs",
+        "paragraphs": [
+          "Snapshot diffing keeps CRM updates idempotent per detected booking change while monitoring handles retryable transient failures without claiming unsupported uptime guarantees.",
+          "This case study describes a historical client workaround when API access expired; future deployments must strictly respect platform terms and access permissions."
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Reported Scope",
+        "paragraphs": [
+          "Covered booking change synchronization across three US client locations without manual status re-entry."
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope & Limitations",
+        "paragraphs": [
+          "No quantified business revenue, time savings, or uptime SLA is claimed. Specific target site URLs, credentials, and extracted appointment records are excluded."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence & Access",
+        "paragraphs": [
+          "Client automation code and target portal details are private; an owner-supplied Loom walkthrough is staged for pre-publication confidentiality review."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "trackify-locations",
+        "display": "3",
+        "label": "US locations covered",
+        "qualification": "Reported deployment scope across three US client locations; no quantified financial savings or uptime SLA claimed.",
+        "evidenceType": "owner-reported",
+        "visibility": "public",
+        "reviewedAt": "2026-12-16T06:33:00.000Z",
+        "sourceIds": [
+          "S01",
+          "S02",
+          "S08"
+        ]
+      }
+    ],
+    "links": [],
+    "videos": [
+      {
+        "id": "trackify-walkthrough",
+        "title": "Trackify System Walkthrough",
+        "url": "https://www.loom.com/share/9b658f77956c41ba998f4bd40f53f393",
+        "provider": "loom",
+        "note": "Owner-provided Loom link. Verify link availability and inspect video for any confidential client data before public release."
+      }
+    ],
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01",
+      "S02",
+      "S08"
+    ]
+  }
+]

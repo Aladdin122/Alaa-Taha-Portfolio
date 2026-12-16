@@ -1,0 +1,636 @@
+{
+  "groups": [
+    {
+      "id": "software-engineering",
+      "label": "Software Engineering",
+      "items": [
+        {
+          "name": "Python",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow",
+            "CallFlow",
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S05",
+            "S06",
+            "S07"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S08"
+          ]
+        },
+        {
+          "name": "React",
+          "usage": "used-in-case-study",
+          "projects": [
+            "CallFlow",
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S06",
+            "S07"
+          ]
+        },
+        {
+          "name": "Next.js",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow",
+            "CallFlow",
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S05",
+            "S06",
+            "S07"
+          ]
+        },
+        {
+          "name": "Node.js",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S08"
+          ]
+        },
+        {
+          "name": "FastAPI",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Django",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "REST APIs",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S07"
+          ]
+        },
+        {
+          "name": "RBAC",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S05"
+          ]
+        },
+        {
+          "name": "Authentication",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow",
+            "CallFlow",
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S05",
+            "S06",
+            "S07"
+          ]
+        }
+      ],
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S03",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "ai-machine-learning",
+      "label": "AI & Machine Learning",
+      "items": [
+        {
+          "name": "LLMs",
+          "usage": "used-in-case-study",
+          "projects": [
+            "CallFlow",
+            "OpsFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S06",
+            "S08"
+          ]
+        },
+        {
+          "name": "RAG",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Agentic AI",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "PyTorch",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "OpenCV",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "SAM 3",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S03",
+            "S04"
+          ]
+        },
+        {
+          "name": "Hugging Face",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "LangChain",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Scikit-learn",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Structured Outputs",
+          "usage": "used-in-case-study",
+          "projects": [
+            "CallFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S06"
+          ]
+        }
+      ],
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S03",
+        "S04",
+        "S06",
+        "S08"
+      ]
+    },
+    {
+      "id": "cloud-data-infrastructure",
+      "label": "Cloud & Data Infrastructure",
+      "items": [
+        {
+          "name": "SQL",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S07"
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S07"
+          ]
+        },
+        {
+          "name": "MySQL",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Supabase",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S07"
+          ]
+        },
+        {
+          "name": "Firestore",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S05"
+          ]
+        },
+        {
+          "name": "GCP",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Docker",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "RunPod",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S03",
+            "S04"
+          ]
+        },
+        {
+          "name": "Cloudflare Workers",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S05"
+          ]
+        },
+        {
+          "name": "Linux",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        },
+        {
+          "name": "Nginx",
+          "usage": "listed-skill",
+          "projects": [],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01"
+          ]
+        }
+      ],
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "automation-integrations",
+      "label": "Automation & Integrations",
+      "items": [
+        {
+          "name": "n8n",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow",
+            "CallFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S05",
+            "S06"
+          ]
+        },
+        {
+          "name": "Make",
+          "usage": "used-in-case-study",
+          "projects": [
+            "OpsFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S08"
+          ]
+        },
+        {
+          "name": "Vapi",
+          "usage": "used-in-case-study",
+          "projects": [
+            "CallFlow",
+            "OpsFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S06",
+            "S08"
+          ]
+        },
+        {
+          "name": "GoHighLevel",
+          "usage": "used-in-case-study",
+          "projects": [
+            "OpsFlow",
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S08"
+          ]
+        },
+        {
+          "name": "Stripe",
+          "usage": "used-in-case-study",
+          "projects": [
+            "AdFlow"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S05"
+          ]
+        },
+        {
+          "name": "Webhooks",
+          "usage": "used-in-case-study",
+          "projects": [
+            "OpsFlow",
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S08"
+          ]
+        }
+      ],
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S05",
+        "S06",
+        "S08"
+      ]
+    },
+    {
+      "id": "devops-engineering-tools",
+      "label": "DevOps & Engineering Tools",
+      "items": [
+        {
+          "name": "Git",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange",
+            "Wheelmate"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03",
+            "S07"
+          ]
+        },
+        {
+          "name": "GitHub Actions",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "CI/CD",
+          "usage": "used-in-case-study",
+          "projects": [
+            "ParkExchange"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S01",
+            "S03"
+          ]
+        },
+        {
+          "name": "Puppeteer",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S08"
+          ]
+        },
+        {
+          "name": "Axios",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S08"
+          ]
+        },
+        {
+          "name": "node-cron",
+          "usage": "used-in-case-study",
+          "projects": [
+            "Trackify"
+          ],
+          "visibility": "public",
+          "reviewedAt": "2026-12-16T06:33:00.000Z",
+          "sourceIds": [
+            "S08"
+          ]
+        }
+      ],
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S03",
+        "S07",
+        "S08"
+      ]
+    }
+  ]
+}

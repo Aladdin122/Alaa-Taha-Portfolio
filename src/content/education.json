@@ -1,0 +1,262 @@
+{
+  "degree": {
+    "title": "B.Sc. Computer Engineering",
+    "institution": "El Sherouk Academy",
+    "location": "Cairo, Egypt",
+    "graduated": "July 2023",
+    "note": "Graduation Project Grade: A+",
+    "visibility": "public",
+    "reviewedAt": "2026-12-16T06:33:00.000Z",
+    "sourceIds": [
+      "S01"
+    ]
+  },
+  "languages": [
+    {
+      "id": "lang-ar",
+      "language": "Arabic",
+      "proficiency": "Native",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "lang-en",
+      "language": "English",
+      "proficiency": "C1 (Self-assessed)",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "lang-de",
+      "language": "German",
+      "proficiency": "A2 (Self-assessed)",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01"
+      ]
+    }
+  ],
+  "trainings": [
+    {
+      "id": "tr-bue-genai",
+      "label": "Generative AI",
+      "provider": "British University in Egypt (BUE)",
+      "category": "AI",
+      "featuredOnHome": true,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-blackhorse-aiml",
+      "label": "Artificial Intelligence & Machine Learning",
+      "provider": "Black Horse",
+      "category": "AI",
+      "featuredOnHome": true,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-365-transformation",
+      "label": "Leading AI Transformation: Skills, Culture, and Strategy",
+      "provider": "365 Data Science",
+      "category": "AI strategy",
+      "featuredOnHome": true,
+      "courseUrl": "https://learn.365datascience.com/c/6852a76ede/",
+      "certificateUrl": "https://learn.365datascience.com/certificates/CC-6F534D5339/",
+      "certificateId": "CC-6F534D5339",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-365-ecosystem",
+      "label": "Building Your AI Ecosystem: Technology, Infrastructure, and Partnerships",
+      "provider": "365 Data Science",
+      "category": "AI strategy",
+      "featuredOnHome": true,
+      "courseUrl": "https://learn.365datascience.com/c/ffa0c9deec/",
+      "certificateUrl": "https://learn.365datascience.com/certificates/CC-9485616DAE/",
+      "certificateId": "CC-9485616DAE",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-udacity-testing",
+      "label": "Software Testing",
+      "provider": "Udacity",
+      "category": "Engineering",
+      "featuredOnHome": true,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-itgate-networking",
+      "label": "CCNA & CCNP Training",
+      "provider": "IT Gate Academy",
+      "category": "Networking training",
+      "featuredOnHome": false,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-sprints-pm",
+      "label": "Product Management",
+      "provider": "Sprints",
+      "category": "Product/business",
+      "featuredOnHome": false,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "tr-eyouth-business",
+      "label": "Balanced Business Model",
+      "provider": "EYouth Business",
+      "category": "Business",
+      "featuredOnHome": false,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "org-iao",
+      "name": "International Accreditation Organization (IAO)",
+      "shortMark": "IAO",
+      "role": "accreditation-body",
+      "logoPath": "/icons/orgs/iao.jpg",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "org-365",
+      "name": "365 Data Science",
+      "shortMark": "365",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/365datascience.jpg",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "org-eyouth",
+      "name": "EYouth",
+      "shortMark": "EY",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/eyouth.webp",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "org-sprints",
+      "name": "Sprints",
+      "shortMark": "SP",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/sprints-wuzzuf.png",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "org-huawei",
+      "name": "Huawei",
+      "shortMark": "HW",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/huawei-official.png",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "org-itgate",
+      "name": "IT Gate Academy",
+      "shortMark": "ITG",
+      "role": "course-provider",
+      "logoPath": null,
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "org-udacity",
+      "name": "Udacity",
+      "shortMark": "UD",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/udacity.jpg",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "org-bue",
+      "name": "British University in Egypt (BUE)",
+      "shortMark": "BUE",
+      "role": "course-provider",
+      "logoPath": "/icons/orgs/bue.png",
+      "visibility": "public",
+      "reviewedAt": "2026-12-16T06:33:00.000Z",
+      "sourceIds": [
+        "S01",
+        "S09"
+      ]
+    }
+  ]
+}

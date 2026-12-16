@@ -5,6 +5,7 @@
   color-scheme: dark;
   --bg: #090c10;
   --surface: #11161d;
+  --surface-subtle: #0d1218;
   --text: #f3f5f8;
   --muted: #929eac;
   --border: #252d36;
@@ -16,6 +17,7 @@
   color-scheme: light;
   --bg: #f8f9f7;
   --surface: #ffffff;
+  --surface-subtle: #f1f4f0;
   --text: #15201d;
   --muted: #5e6c66;
   --border: #dde3dd;
@@ -26,6 +28,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -47,6 +50,7 @@ body {
   font-family: var(--font-sans);
   overflow-x: clip;
   line-height: 1.6;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 :focus-visible {
@@ -71,9 +75,58 @@ body {
   top: 1rem;
 }
 
+.bg-editorial-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--border) 55%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+.reveal-block {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.reveal-pending {
+  opacity: 1;
+  transform: translateY(10px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulseFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-dash-animated {
+  stroke-dasharray: 5 7;
+  animation: pulseFlow 2.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-block,
+  .reveal-pending,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .flow-dash-animated {
+    animation: none !important;
   }
 
   *,
