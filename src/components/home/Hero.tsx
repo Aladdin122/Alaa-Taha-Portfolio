@@ -120,25 +120,15 @@ export function Hero({ profile }: HeroProps) {
           {/* Portrait slot: displays real photo once supplied, or a clean reserved monogram frame */}
           <div className="lg:col-span-4 lg:flex lg:justify-end">
             {profile.portraitPath ? (
-              <div className="w-full max-w-[260px] overflow-hidden rounded-2xl border border-border bg-surface p-2.5 shadow-sm">
-                <div className="overflow-hidden rounded-xl border border-border/80 bg-bg">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={profile.portraitPath}
-                    alt={`${profile.name} — ${profile.title}`}
-                    width={240}
-                    height={256}
-                    className="h-60 w-full object-cover object-top"
-                  />
-                </div>
-                <div className="mt-2.5 flex items-center justify-between px-1">
-                  <span className="text-xs font-medium text-text">
-                    {profile.shortName}
-                  </span>
-                  <span className="font-mono text-[11px] text-accent">
-                    {profile.location}
-                  </span>
-                </div>
+              <div className="w-full max-w-[260px] overflow-hidden rounded-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={profile.portraitPath}
+                  alt={`${profile.name} — ${profile.title}`}
+                  width={888}
+                  height={1024}
+                  className="block h-auto w-full"
+                />
               </div>
             ) : (
               <div
